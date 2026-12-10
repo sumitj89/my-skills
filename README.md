@@ -9,6 +9,8 @@ Collection of agent skills. Install with [`skills`](https://github.com/vercel-la
 | [teach-fumadocs](./teach-fumadocs) | Teach a topic via a structured Fumadocs site with real-world examples and human prose. |
 | [designer-ui-style](./designer-ui-style) | Enforce Designer UI layout, design-token, and styling constraints for React components. |
 | [designer-fabric-canvas](./designer-fabric-canvas) | Fabric.js canvas, layers, hooks, and editor undo/redo architecture for Designer. |
+| [designer-code-review](./designer-code-review) | Reviews Perforce changelist changes and provides actionable feedback. |
+| [designer-thermo-review](./designer-thermo-review) | Extremely strict maintainability review for the Designer codebase — abstraction quality, giant files, and spaghetti-condition growth. |
 
 ## Install
 
@@ -83,6 +85,32 @@ npx skills add sumitj89/my-skills@designer-fabric-canvas
 
 # global install (all projects)
 npx skills add sumitj89/my-skills --skill designer-fabric-canvas -g -y
+```
+
+### designer-code-review
+
+```bash
+# install designer-code-review to current project (auto-detects agent)
+npx skills add sumitj89/my-skills --skill designer-code-review
+
+# shorthand with @ syntax
+npx skills add sumitj89/my-skills@designer-code-review
+
+# global install (all projects)
+npx skills add sumitj89/my-skills --skill designer-code-review -g -y
+```
+
+### designer-thermo-review
+
+```bash
+# install designer-thermo-review to current project (auto-detects agent)
+npx skills add sumitj89/my-skills --skill designer-thermo-review
+
+# shorthand with @ syntax
+npx skills add sumitj89/my-skills@designer-thermo-review
+
+# global install (all projects)
+npx skills add sumitj89/my-skills --skill designer-thermo-review -g -y
 ```
 
 ### What it does
