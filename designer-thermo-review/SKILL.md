@@ -68,6 +68,14 @@ Apply the baseline prompt above, plus these explicit review rules:
    - If related updates can leave state half-applied, push for a more atomic structure.
    - Do not over-index on micro-optimizations, but do flag avoidable orchestration complexity that makes the implementation more brittle.
 
+8. **Enforce SSOT, encapsulation, and checking what you wrap.**
+   - **SSOT + Encapsulation + DRY:** One API in the owning module; migrate all callers.
+     - Bad: Callers read raw flags, subscribe separately, or mirror state locally.
+     - Good: One helper/hook reads live state; all callers use it.
+   - **Check what you wrap:** Read existing primitives/overrides before wrapping or mutating them.
+     - Bad: Guessing how a field or hook behaves.
+     - Good: Checking its definition first.
+
 ## Primary Review Questions
 
 For every meaningful change, ask:
@@ -188,6 +196,7 @@ Treat these as presumptive blockers unless the author can justify them clearly:
 - the changelist solves a local problem by scattering feature checks across shared code
 - the changelist adds an unnecessary abstraction, wrapper, or cast-heavy contract that makes the design more indirect
 - the changelist duplicates an existing helper or puts logic in the wrong layer when there is a clear canonical home
+- new shared state/helper is left half-migrated across callers
 
 If those conditions are not met, leave explicit, actionable feedback and push for a cleaner decomposition.
 
@@ -199,7 +208,7 @@ Orchestration for this review runs in two phases:
 
 1. **Parent gathers in one message, in parallel:**
    - A diff sub-agent that runs `p4 describe -du <CL>` (or `p4 opened` + `p4 diff -du` for the default changelist) and returns the full diff output.
-   - A context sub-agent that reads the full contents of every changed file and returns them.
+   - A context sub-agent that reads the full contents of every changed file, plus the definitions of existing primitives/overrides the diff uses or mutates.
 
 2. **Parent invokes the review sub-agent** with a single user-style prompt containing two labeled sections:
    - `### p4 diff output`
