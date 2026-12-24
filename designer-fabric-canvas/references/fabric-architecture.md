@@ -10,15 +10,15 @@ Fabric.js in Designer V2 does not come from the standard public npm `fabric` pac
 
 ### Source Repositories
 * **Git Package Dependency**: `package.json` resolves `react-fabric-page` from the corporate Azure DevOps git repository (`#v1.0.63`).
-* **Local Source Path**: `D:\perforce\react-fabric-page\rdgconnect-designer-v2-react-fabric-page`
+* **Local Source Path**: Configured via `FABRIC_PATH` in `designer_ui/.env` (also checks `.env.local` and `.env.development`).
 
 ### Local Development Workflow (`dev-fabric.js`)
 When developing or debugging Fabric engine changes alongside `designer_ui`:
-1. In `designer_ui/.env` (or `.env.local`), configure the local repository path:
+1. In `designer_ui/.env` (or `.env.local` / `.env.development`), configure the local repository path:
    ```env
-   FABRIC_PATH=D:\perforce\react-fabric-page\rdgconnect-designer-v2-react-fabric-page
+   FABRIC_PATH=<path-to-your-local-react-fabric-page-repo>
    ```
-2. Running `npm run dev` executes `scripts/dev-fabric.js`. This script inspects `FABRIC_PATH` and links the live build of `react-fabric-page` into `designer_ui/node_modules/react-fabric-page/dist/index.js`, allowing real-time testing of engine changes without publishing packages.
+2. Running `npm run dev` executes `scripts/dev-fabric.js`. This script reads `FABRIC_PATH` from `.env` (falling back to `.env.local` / `.env.development`) and launches the dev server with `LOCAL_FABRIC=true` so Webpack aliases `react-fabric-page` to the local `dist/index.js` build for real-time testing without publishing packages.
 
 ---
 
